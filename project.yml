@@ -1,0 +1,16 @@
+name: SEKTRA
+options:
+  bundleIdPrefix: online.playfan
+targets:
+  SEKTRA:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [SEKTRA]
+    info:
+      path: SEKTRA/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: online.playfan.cs2web.wrapper
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
