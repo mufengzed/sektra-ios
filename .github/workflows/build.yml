@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-14
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - run: xcodebuild -project SEKTRA.xcodeproj -scheme SEKTRA -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/SEKTRA.app Payload/
+          zip -qr SEKTRA.ipa Payload
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1
+          files: SEKTRA.ipa
